@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="A little birthday surprise made with warm wishes for Subhra.">
+  <title>For Subhra — A Little Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:#f7b8cb; --pink-deep:#e98eae; --rose:#bd6689;
+      --lav:#d9cef8; --cream:#fffaf5; --ink:#594653;
+      --muted:#8d7886; --mint:#cce9dc; --peach:#ffe0cf;
+      --shadow:0 18px 55px rgba(160,105,132,.13);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    button{font:inherit}
+    a{color:inherit}
+    .ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:
+      radial-gradient(circle at 8% 12%,#ffe2ed 0,transparent 28%),
+      radial-gradient(circle at 92% 24%,#e9e1ff 0,transparent 27%),
+      radial-gradient(circle at 50% 100%,#fff0df 0,transparent 35%),#fffaf7}
+    .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.45;animation:drift 12s ease-in-out infinite alternate}
+    .blob.one{width:210px;height:210px;background:#ffd7e6;top:12%;left:-100px}
+    .blob.two{width:180px;height:180px;background:#ded5ff;right:-75px;top:52%;animation-delay:-4s}
+    .blob.three{width:120px;height:120px;background:#d8f0e4;left:65%;bottom:-50px;animation-delay:-7s}
+    @keyframes drift{to{transform:translate(28px,-24px) scale(1.12)}}
+    .petal{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:fall linear forwards;opacity:.8}
+    @keyframes fall{to{transform:translate3d(var(--side),110vh,0) rotate(620deg);opacity:.08}}
+    .nav{width:min(1120px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+    .brand{font-family:"Playfair Display",serif;font-size:1.25rem;color:var(--rose)}
+    .nav-tag{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:48px 20px 70px;position:relative}
+    .hero-inner{max-width:800px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #f3d5e1;background:#ffffffb8;padding:9px 15px;border-radius:99px;color:var(--rose);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+    h1{font-size:clamp(3.3rem,9vw,7rem);line-height:1.02;margin:25px 0 16px;color:#a95d7c}
+    h1 em{color:#d98ba8;font-weight:500}
+    .hero-copy{font-size:clamp(1rem,2vw,1.16rem);line-height:1.8;color:var(--muted);max-width:570px;margin:0 auto 28px}
+    .hero-art{font-size:clamp(3.5rem,9vw,6rem);margin:15px 0 22px;filter:drop-shadow(0 12px 16px #d99ab344);animation:bob 3s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+    .btn{border:0;border-radius:99px;padding:14px 23px;background:linear-gradient(120deg,#eaa2bb,#c7b6ef);color:#fff;font-weight:700;box-shadow:0 9px 22px #d9a9c555;cursor:pointer;transition:.25s;display:inline-flex;gap:9px;align-items:center;justify-content:center;text-decoration:none}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 13px 27px #d9a9c577}
+    .btn.secondary{background:#fff;border:1px solid #f0d6e0;color:var(--rose);box-shadow:none}
+    .scroll-note{margin-top:42px;color:#b49aa8;font-size:.78rem;letter-spacing:.1em}
+    .section{width:min(1000px,90%);margin:0 auto;padding:65px 0}
+    .section-head{text-align:center;margin-bottom:32px}
+    .kicker{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700}
+    h2{font-size:clamp(2.1rem,5vw,3.2rem);margin:10px 0;color:#9d5d79}
+    .section-sub{color:var(--muted);line-height:1.7;max-width:600px;margin:0 auto}
+    .count-card,.letter-card,.cake-card,.gallery-card,.final-card{background:#ffffffd9;border:1px solid #f3e2e9;border-radius:28px;box-shadow:var(--shadow)}
+    .count-card{padding:30px;max-width:680px;margin:auto;text-align:center}
+    .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+    .count-unit{background:linear-gradient(145deg,#fff0f5,#f4efff);padding:18px 8px;border-radius:18px}
+    .count-unit strong{display:block;font-family:"Playfair Display",serif;font-size:clamp(1.8rem,5vw,2.8rem);color:#b76e8d}
+    .count-unit span{font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .count-message{color:var(--muted);font-size:.92rem;min-height:24px}
+    .cake-card{padding:35px 20px;text-align:center;max-width:680px;margin:auto}
+    .cake-stage{height:220px;display:grid;place-items:center;position:relative}
+    .cake{position:relative;width:190px;height:125px;cursor:pointer;transition:transform .25s}
+    .cake:hover{transform:scale(1.04)}
+    .cake-base{position:absolute;bottom:0;left:10px;width:170px;height:76px;border-radius:16px 16px 22px 22px;background:linear-gradient(#f7b8cb 0 22%,#fff0f4 22% 36%,#eaa0ba 36%);box-shadow:0 12px 0 #d783a4}
+    .cake-top{position:absolute;bottom:70px;left:10px;width:170px;height:36px;border-radius:50%;background:#fff0f5;border:5px solid #efb3c9}
+    .icing{position:absolute;bottom:54px;left:25px;width:140px;height:26px;border-radius:0 0 22px 22px;background:#fff4f7}
+    .candle{position:absolute;bottom:104px;left:91px;width:9px;height:39px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 5px,#c9b9ed 5px 10px);z-index:2}
+    .flame{position:absolute;bottom:140px;left:87px;width:17px;height:24px;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff8a8 0 20%,#ffbd72 45%,#f18c9e 75%);filter:drop-shadow(0 0 9px #ffbc7a);animation:flicker .55s infinite alternate;transform:rotate(4deg);z-index:3}
+    .flame.out{display:none}
+    @keyframes flicker{to{transform:rotate(-5deg) scale(.88)}}
+    .cake-hint{font-size:.86rem;color:var(--muted)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .photo-slot{min-height:205px;border-radius:22px;padding:14px;background:linear-gradient(145deg,#fff0f5,#f1edff);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;position:relative;border:7px solid #fff;box-shadow:0 10px 28px #ad8b9b22}
+    .photo-slot:nth-child(2){transform:translateY(15px) rotate(2deg)}
+    .photo-slot:nth-child(3){transform:rotate(-2deg)}
+    .photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .photo-slot span{font-family:"Playfair Display",serif;color:#a77791;font-size:1.1rem;line-height:1.5}
+    .photo-slot small{display:block;font-family:"DM Sans",sans-serif;font-size:.7rem;color:#a58c9b;margin-top:8px}
+    .letter-card{max-width:720px;margin:auto;padding:clamp(25px,6vw,48px);position:relative}
+    .letter-top{text-align:center;font-size:2rem}
+    .letter-content{max-height:0;overflow:hidden;transition:max-height .9s ease}
+    .letter-content.open{max-height:650px}
+    .letter-paper{margin-top:22px;padding:24px;background:linear-gradient(#fffaf5,#fffaf5);border-radius:16px;border:1px dashed #e8bfd0;line-height:1.9;color:#786675}
+    .letter-paper p{margin:0 0 14px}
+    .letter-sign{font-family:"Playfair Display",serif;font-style:italic;color:#b56d8b;font-size:1.25rem;text-align:right}
+    .final-card{max-width:720px;margin:auto;text-align:center;padding:42px 25px;background:linear-gradient(145deg,#fff,#fff2f7)}
+    .final-card .big-heart{font-size:3.4rem;animation:heartbeat 1.5s infinite}
+    @keyframes heartbeat{50%{transform:scale(1.13)}}
+    footer{text-align:center;padding:35px 15px 50px;color:#ad98a4;font-size:.78rem}
+    .confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:20;pointer-events:none;animation:confettiFall 2.8s ease-in forwards}
+    @keyframes confettiFall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#76566a;color:#fff;padding:12px 18px;border-radius:99px;font-size:.86rem;opacity:0;transition:.3s;z-index:30;pointer-events:none}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .music-note{position:fixed;right:17px;bottom:17px;z-index:10;border:1px solid #f0d6e0;background:#fff;color:#a96383;border-radius:99px;padding:11px 15px;box-shadow:var(--shadow);cursor:pointer;font-size:.82rem}
+    .fade-up{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:650px){
+      .nav{padding:17px 0}.nav-tag{font-size:.65rem}
+      .hero{min-height:77vh;padding-top:35px}
+      .section{padding:48px 0}
+      .count-card{padding:22px 13px}.count-grid{gap:7px}
+      .count-unit{padding:14px 3px}.count-unit span{font-size:.62rem}
+      .gallery-grid{grid-template-columns:1fr;gap:15px;max-width:340px;margin:auto}
+      .photo-slot{min-height:230px}.photo-slot:nth-child(n){transform:none}
+      .cake-stage{height:200px}
+      .music-note{right:10px;bottom:10px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i class="blob one"></i><i class="blob two"></i><i class="blob three"></i></div>
+  <nav class="nav">
+    <div class="brand">little moments ♡</div>
+    <div class="nav-tag">A tiny surprise for Subhra</div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">✿ made with warm wishes ✿</div>
+      <div class="hero-art" aria-hidden="true">🎀 🌷 ✨</div>
+      <h1>Happy Birthday,<br><em>Subhra!</em></h1>
+      <p class="hero-copy">A little corner of the internet, made to celebrate you. I hope today brings you the same happiness and warmth that you bring to the people around you.</p>
+      <button class="btn" id="enter-surprise" type="button">Enter your surprise <span>♡</span></button>
+      <div class="scroll-note">SCROLL DOWN FOR A LITTLE MAGIC ↓</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section fade-up" id="surprise">
+      <div class="section-head">
+        <div class="kicker">the countdown</div>
+        <h2>A day worth celebrating</h2>
+        <p class="section-sub">Counting down to a new year of smiles, lovely moments and exciting little adventures.</p>
+      </div>
+      <div class="count-card">
+        <div class="count-grid" aria-label="Birthday countdown">
+          <div class="count-unit"><strong id="days">00</strong><span>Days</span></div>
+          <div class="count-unit"><strong id="hours">00</strong><span>Hours</span></div>
+          <div class="count-unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div class="count-unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+        <p class="count-message" id="count-message">A little sparkle is on its way…</p>
+      </div>
+    </section>
+
+    <section class="section fade-up">
+      <div class="section-head">
+        <div class="kicker">make a wish</div>
+        <h2>A cake just for you 🎂</h2>
+        <p class="section-sub">Tap the candle flame to make a wish. May it be a beautiful one.</p>
+      </div>
+      <div class="cake-card">
+        <div class="cake-stage">
+          <div class="cake" id="cake" role="button" tabindex="0" aria-label="Blow out the birthday candle">
+            <div class="flame" id="flame"></div><div class="candle"></div>
+            <div class="cake-top"></div><div class="icing"></div><div class="cake-base"></div>
+          </div>
+        </div>
+        <p class="cake-hint" id="cake-hint">Tap the candle to blow it out ✨</p>
+        <button class="btn secondary" id="relight" type="button" hidden>Light it again</button>
+      </div>
+    </section>
+
+    <section class="section fade-up">
+      <div class="section-head">
+        <div class="kicker">little snapshots</div>
+        <h2>A gallery of happy things</h2>
+        <p class="section-sub">A few pretty frames for lovely memories. You can replace these with photos you have permission to share.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="photo-slot"><span>🌸<br>A little sunshine<small>your favourite photo goes here</small></span></div>
+        <div class="photo-slot"><span>🦋<br>Beautiful moments<small>one more happy memory</small></span></div>
+        <div class="photo-slot"><span>🌷<br>Keep blooming<small>another lovely snapshot</small></span></div>
+      </div>
+    </section>
+
+    <section class="section fade-up">
+      <div class="section-head">
+        <div class="kicker">a small note</div>
+        <h2>Just a few words for you</h2>
+        <p class="section-sub">No big speech — just a little birthday note.</p>
+      </div>
+      <div class="letter-card">
+        <div class="letter-top">💌</div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" id="open-letter" type="button" aria-expanded="false">Open your letter</button>
+        </div>
+        <div class="letter-content" id="letter-content">
+          <div class="letter-paper">
+            <p>Dear Subhra,</p>
+            <p>Happy Birthday! 🌷 I hope this year brings you countless reasons to smile, new experiences to enjoy, and the courage to chase every dream that matters to you.</p>
+            <p>Keep being your lovely self. May your days be filled with kind people, peaceful moments, unexpected joys and lots of laughter.</p>
+            <p>And remember: you deserve all the good things life has to offer. Have the sweetest birthday!</p>
+            <div class="letter-sign">With warm wishes, ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-up">
+      <div class="final-card">
+        <div class="big-heart">💗</div>
+        <div class="kicker">one last thing</div>
+        <h2>Keep shining, Subhra</h2>
+        <p class="section-sub" style="margin-bottom:25px">I hope this little surprise made you smile. Wishing you a birthday as lovely as the joy you share with the world.</p>
+        <button class="btn" id="final-surprise" type="button">Send a little more sparkle ✨</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with care, pastel colours & a little bit of magic ♡<br><span id="year"></span></footer>
+  <button class="music-note" id="music-toggle" type="button" aria-pressed="false" aria-label="Play or pause dreamy piano ambience">♫ Play music</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Birthday date: December 28, 2026. Change the year here for a future birthday.
+    const birthday = new Date("2026-12-28T00:00:00");
+    const $ = (id) => document.getElementById(id);
+    $("year").textContent = new Date().getFullYear();
+
+    function updateCountdown(){
+      const now = new Date();
+      let target = new Date(birthday);
+      if(now > target && now.toDateString() !== target.toDateString()){
+        target = new Date(birthday);
+        target.setFullYear(now.getFullYear() + 1);
+      }
+      const diff = Math.max(0, target - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      $("days").textContent = String(d).padStart(2,"0");
+      $("hours").textContent = String(h).padStart(2,"0");
+      $("minutes").textContent = String(m).padStart(2,"0");
+      $("seconds").textContent = String(s).padStart(2,"0");
+      $("count-message").textContent = now.toDateString() === target.toDateString()
+        ? "It's your day, Subhra! Happy Birthday! 🎉"
+        : "A little sparkle is on its way…";
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+
+    const flame = $("flame"), hint = $("cake-hint"), relight = $("relight");
+    function blowOut(){
+      if(flame.classList.contains("out")) return;
+      flame.classList.add("out");
+      hint.textContent = "Wish made! May something wonderful come true. 💫";
+      relight.hidden = false; confettiBurst(65);
+    }
+    $("cake").addEventListener("click",blowOut);
+    $("cake").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();blowOut();}});
+    relight.addEventListener("click",()=>{flame.classList.remove("out");hint.textContent="Tap the candle to blow it out ✨";relight.hidden=true;});
+
+    $("open-letter").addEventListener("click",()=>{
+      const content=$("letter-content"), btn=$("open-letter"), open=content.classList.toggle("open");
+      btn.textContent=open?"Close your letter":"Open your letter";
+      btn.setAttribute("aria-expanded",String(open));
+    });
+
+    function confettiBurst(amount=45){
+      const symbols=["✦","♡","✿","•"];
+      for(let i=0;i<amount;i++){
+        const el=document.createElement("span");
+        el.className="confetti";
+        el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.left=Math.random()*100+"vw";
+        el.style.color=["#e99ab7","#b8a8e8","#eec28d","#91cbb1"][Math.floor(Math.random()*4)];
+        el.style.fontSize=(10+Math.random()*14)+"px";
+        el.style.animationDuration=(1.8+Math.random()*1.8)+"s";
+        document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
+      }
+    }
+    function petals(){
+      const p=document.createElement("span");p.className="petal";p.textContent=["✿","❀","♡","🌸"][Math.floor(Math.random()*4)];
+      p.style.left=Math.random()*100+"vw";p.style.fontSize=(12+Math.random()*15)+"px";
+      p.style.color=["#e9a0bc","#c4b5ed","#efc5a8"][Math.floor(Math.random()*3)];
+      p.style.setProperty("--side",(Math.random()*160-80)+"px");
+      p.style.animationDuration=(8+Math.random()*7)+"s";
+      document.body.appendChild(p);setTimeout(()=>p.remove(),16000);
+    }
+    setInterval(petals,1100);
+
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
+    }),{threshold:.12});
+    document.querySelectorAll(".fade-up").forEach(el=>observer.observe(el));
+
+    function toast(message){
+      const t=$("toast");t.textContent=message;t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"),2600);
+    }
+    $("final-surprise").addEventListener("click",()=>{confettiBurst(110);toast("Sending you a sky full of smiles, Subhra! 💗");});
+
+    // Original dreamy-piano-inspired ambience generated in-browser.
+    // No copyrighted recording or external audio file is used.
+    // Starts only after the visitor clicks "Enter your surprise".
+    const MUSIC_VOLUME = 0.25; // requested 25% master volume
+    let audioCtx = null, masterGain = null, musicOn = false;
+    let sequenceTimer = null, sequenceIndex = 0;
+
+    const melody = [
+      [523.25, 659.25], [783.99], [659.25, 880.00], [587.33],
+      [523.25, 698.46], [659.25], [587.33, 783.99], [493.88]
+    ];
+    const chordRoots = [261.63, 220.00, 196.00, 233.08];
+
+    function makeSoftNote(freq, when, duration, volume, type="sine") {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, when);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(type === "triangle" ? 1800 : 1250, when);
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), when + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+      osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
+      osc.start(when); osc.stop(when + duration + 0.04);
+      osc.onended = () => {
+        try { osc.disconnect(); filter.disconnect(); gain.disconnect(); } catch (_) {}
+      };
+    }
+
+    function scheduleAmbientPhrase() {
+      if (!musicOn || !audioCtx) return;
+      const now = audioCtx.currentTime + 0.08;
+      const phraseLength = 4.8;
+      const root = chordRoots[Math.floor(sequenceIndex / 2) % chordRoots.length];
+
+      // Soft sustained pad, warm piano-like notes and a delicate chime.
+      [1, 1.25, 1.5].forEach(ratio => makeSoftNote(root * ratio, now, phraseLength, 0.012, "sine"));
+      melody[sequenceIndex % melody.length].forEach((freq, i) =>
+        makeSoftNote(freq, now + 0.35 + i * 0.55, 2.2, 0.035, "triangle"));
+      if (sequenceIndex % 2 === 0) {
+        makeSoftNote(melody[(sequenceIndex + 3) % melody.length][0] * 2, now + 2.3, 1.7, 0.008, "sine");
+      }
+      sequenceIndex++;
+      sequenceTimer = setTimeout(scheduleAmbientPhrase, phraseLength * 1000);
+    }
+
+    function updateMusicButton() {
+      $("music-toggle").textContent = musicOn ? "♫ Pause music" : "♫ Play music";
+      $("music-toggle").setAttribute("aria-pressed", String(musicOn));
+    }
+
+    async function startSoftSounds() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) { toast("Audio is not supported in this browser."); return; }
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+        masterGain.connect(audioCtx.destination);
+      }
+      await audioCtx.resume();
+      if (musicOn) return;
+      musicOn = true;
+      updateMusicButton();
+
+      // Fade in gently to 25% master volume.
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(MUSIC_VOLUME * 0.22, audioCtx.currentTime + 2.4);
+      if (sequenceTimer) clearTimeout(sequenceTimer);
+      scheduleAmbientPhrase();
+    }
+
+    function stopSoftSounds() {
+      if (!audioCtx || !masterGain || !musicOn) return;
+      musicOn = false;
+      updateMusicButton();
+      if (sequenceTimer) clearTimeout(sequenceTimer);
+      sequenceTimer = null;
+
+      // Fade out, then suspend the audio context to stay quiet.
+      const ctx = audioCtx;
+      masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), ctx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 1.3);
+      setTimeout(() => { if (!musicOn && audioCtx === ctx) ctx.suspend(); }, 1400);
+    }
+
+    async function toggleMusic() {
+      if (musicOn) stopSoftSounds();
+      else await startSoftSounds();
+    }
+
+    $("music-toggle").addEventListener("click", toggleMusic);
+    $("enter-surprise").addEventListener("click", async () => {
+      document.querySelector("#surprise").scrollIntoView({behavior:"smooth"});
+      await startSoftSounds();
+      confettiBurst(35);
+      toast("Your little surprise is here, Subhra! 🌸");
+    });
+  </script>
+</body>
+</html>
